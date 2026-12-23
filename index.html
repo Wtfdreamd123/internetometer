@@ -5,39 +5,46 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Интернетометр</title>
 <style>
-  :root{--bg:#111;--red:#e5352c;--red-bright:#ff4d4d;--gray:#8a8a8a;--green:#38d16b;--text:#fff;--card:#171717;}
-  body{background:var(--bg);color:var(--text);font-family:system-ui;margin:0;display:flex;flex-direction:column;align-items:center}
-  header{display:flex;width:100%;padding:20px 30px;justify-content:space-between}
-  .gauge-box{position:relative;width:800px;margin:50px auto}
-  svg{width:100%;overflow:visible}
+  :root{--bg:#111;--red:#e5352c;--red-bright:#ff4d4d;--gray:#8a8a8a;--green:#38d16b;--text:#fff;}
+  body{background:var(--bg);color:var(--text);font-family:sans-serif;margin:0;overflow-x:hidden}
+  header{display:flex;justify-content:space-between;padding:20px;max-width:1000px;margin:0 auto}
+  .capsule{position:relative;width:90vw;max-width:800px;margin:50px auto}
+  svg{width:100%;height:auto}
   .stage-info{display:none;position:absolute;inset:0;justify-content:space-around;align-items:center}
-  .start-btn{position:absolute;inset:0;margin:auto;width:200px;height:60px;cursor:pointer;font-size:24px;border-radius:15px;border:none}
+  .start-btn{position:absolute;inset:0;margin:auto;width:200px;height:60px;cursor:pointer;font-size:24px;border-radius:15px;background:var(--red);border:none;color:#fff}
   .col{text-align:center}
   .num{font-size:32px;font-weight:800}
-  .userdata{margin:50px auto;width:600px;border-top:1px solid #333}
+  .userdata{margin:50px auto;max-width:600px;padding:20px;border-top:1px solid #333}
   .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #222}
 </style>
 </head>
 <body>
 <header><div>Я✳ Интернетометр</div><div>👤</div></header>
-<div class="gauge-box">
-  <svg viewBox="0 0 1000 300"><path id="ticks" fill="none" stroke="#2a2a2a" stroke-width="2" d="M100 250 A150 150 0 0 1 100 50 H900 A150 150 0 0 1 900 250 Z"/></svg>
-  <button id="start" class="start-btn">Измерить</button>
-  <div id="stages" class="stage-info">
-    <div class="col">Входящая<div class="num" id="nDown">0</div></div>
-    <div class="col">Исходящая<div class="num" id="nUp">0</div></div>
-    <div class="col">Задержка<div class="num" id="nPing">0</div></div>
+<main>
+  <div class="capsule">
+    <svg viewBox="0 0 1000 300"><path id="ticks" fill="none" stroke="#2a2a2a" stroke-width="2" d="M100 250 A150 150 0 0 1 100 50 H900 A150 150 0 0 1 900 250 Z"/></svg>
+    <button id="start" class="start-btn">Измерить</button>
+    <div id="stages" class="stage-info">
+      <div class="col">Входящая<div class="num" id="nDown">0</div></div>
+      <div class="col">Исходящая<div class="num" id="nUp">0</div></div>
+      <div class="col">Задержка<div class="num" id="nPing">0</div></div>
+    </div>
   </div>
-</div>
-<div id="results" style="display:none">
-  <div class="num">5.0</div><p>отличный интернет</p>
-  <button onclick="location.reload()">Измерить ещё раз</button>
-</div>
-<div class="userdata">
-  <h2>Данные</h2>
-  <div class="row"><span>IPv4</span><span id="ip4">—</span></div>
-  <div class="row"><span>Браузер</span><span id="brw">—</span></div>
-</div>
+  <div id="resFinal" style="display:none;text-align:center">
+    <div class="num">5.0</div>
+    <p>отличный интернет</p>
+    <button onclick="location.reload()">Измерить ещё раз</button>
+  </div>
+  <div class="userdata">
+    <h2>Данные о пользователе</h2>
+    <div class="row"><span>IPv4</span><span id="ip4">—</span></div>
+    <div class="row"><span>IPv6</span><span id="ip6">—</span></div>
+    <div class="row"><span>Браузер</span><span id="brw">—</span></div>
+    <div class="row"><span>Экран</span><span id="scr">—</span></div>
+    <div class="row"><span>Регион</span><span id="reg">—</span></div>
+    <div class="row"><span>Провайдер</span><span id="isp">—</span></div>
+  </div>
+</main>
 <script src="script.js"></script>
 </body>
 </html>
